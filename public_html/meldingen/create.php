@@ -7,7 +7,7 @@
 </head>
 <body>
     
-    <form action="../../app/Http/Controllers/meldingenController.php" method="post">
+    <form action="../../app/Http/Controllers/gameController.php" method="post">
     <input type="hidden" name="action" value="create">
     <div class="form-group">
         <label for="naam">Naam</label>
@@ -46,7 +46,7 @@
 
   <div class="form-group">
         <label for="release_date">Release date</label>
-        <input type="release_date" id="release_date" name="release_date" required>
+        <input type="date" id="release_date" name="release_date" required>
   </div>
  
 
