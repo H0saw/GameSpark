@@ -7,13 +7,8 @@
 
 }
 
-      $naam = trim($_POST['naam'] ?? ' ' );
-      $release_date = trim($_POST['release_date'] ?? ' ' );
-      
-
-      echo ' Naam: ' . htmlspecialchars($naam) ;
-      echo ' Release date: ' . htmlspecialchars($release_date) ;
-      
+      $naam = trim($_POST['naam'] ?? '' );
+      $release_date = trim($_POST['release_date'] ?? '' );
       
      $toegestanePlatforms = ['pc', 'playstation', 'nintendo', 'xbox'];
      $platform = $_POST['platform'] ?? ' ' ;  
@@ -25,20 +20,15 @@
      $status = $_POST['status'] ?? ' ' ;
 
      $toegestaneBeoordelingen = ['1', '2', '3','4', '5'];
-     $beoordeling = isset($_POST['beoordeling'] ?? ' )'; ):
+     $beoordeling = isset($_POST['beoordeling']) ? $_POST['beoordeling'] : '';
 
-     
-     echo ' Platform: ' . htmlspecialchars($platform) ;
-     echo ' Genre: ' . htmlspecialchars($genre) ;
-     echo ' Status: ' . htmlspecialchars($status) ;
-     echo ' Beoordeling: ' . htmlspecialchars($beoordeling) ;
-     
-     
-     
      
      $errors = [ ] ;
 
-    
+     if ($naam === '') {
+         $errors[ ] = 'Vul in de naam van de game' ;
+     }
+
      if (!in_array($platform,  $toegestanePlatforms , true)) {
          $errors[ ] = 'Kies je platform' ;
      }
@@ -47,6 +37,11 @@
          $errors[ ] = 'Kies een genre' ;
      }
 
+      if ($release_date === '') {
+         $errors[ ] = 'Kies de release date van de game' ;
+      }
+     
+     
      if (!in_array($status,  $toegestaneStatus , true)) {
          $errors[ ] = 'Kies de status van de game' ;
      }
@@ -71,8 +66,14 @@
      }
 
 
-     if ($errors === []) {
-    $query = "INSERT INTO `game data` (naam, platform, genre, `release date`, status, beoordeling) VALUES ( :naam, :platform, :genre, :release_date, :status, :beoordeling)" ;
+if ($errors === []) {
+   
+$action = $_POST['action'] ?? '';
+   
+if ($action === 'create') {
+    
+   
+   $query = "INSERT INTO `game data` (naam, platform, genre, `release date`, status, beoordeling) VALUES ( :naam, :platform, :genre, :release_date, :status, :beoordeling)" ;
 
     $statement = $conn->prepare($query) ;
 
@@ -84,63 +85,32 @@
         ":status" => $status,
         ":beoordeling" => $beoordeling,  
     ]);
-}
 
-require_once __DIR__ . '/../../conn.php';
-
-$action = $_POST['action'] ?? '';
-
-
-if ($action === 'create') {
-
-    } elseif ($action === 'update') {
+} elseif ($action === 'update') {
     
-    } elseif ($action === 'update') {
     $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
     $naam = $_POST['naam'] ?? '';
     $platform = ($_POST['platform'] ?? '');
     $genre = ($_POST['genre'] ?? '');
-    $release_date = $_POST['naam'] ?? '';
+    $release_date = $_POST['release_date'] ?? '';
     $status = ($_POST['status'] ?? '');
-    $beoordeling = isset($_POST['beoordeling'] ?? '');
-    
-    } elseif ($action === 'delete') { 
-    $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
-
-    if (!$id) {
-        exit('Ongeldig id.');
-    }  
-    
-    }
-    
-    $query = 'DELETE FROM meldingen WHERE id = :id';
-    $statement = $conn->prepare($query);
-    $statement->execute([':id' => $id]);
-
-    header('Location: ../../../public_html/meldingen/index.php');
-    exit;
-
+    $beoordeling = isset($_POST['beoordeling'])? $_POST['beoordeling'] : '';
     
     if (!$id) {
         http_response_code(404);
         exit('Melding mislukt.');
+    } 
     
-    } else {
-    http_response_code(400);
-    exit('Onbekende actie.');
-
-}
-
-$query = 'UPDATE meldingen
+    $query = 'UPDATE `game data` 
     SET naam = :naam,
         platform = :platform,
         genre = :genre,
-        release_date = :release_date,
+        `release date` = :release_date,
         status = :status,
         beoordeling = :beoordeling
     WHERE id = :id';
     
-$statement = $conn->prepare($query);
+    $statement = $conn->prepare($query);
 
 $statement->execute([
     ':naam' => $naam,
@@ -151,8 +121,30 @@ $statement->execute([
     ':beoordeling' => $beoordeling,
     ':id' => $id,
     ]);
+    
+    header('Location: ../../../public_html/meldingen/index.php');
+    exit;
+    
+    } elseif ($action === 'delete') { 
+    
+    $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
 
+    if (!$id) {
+        exit('Ongeldig id.');
+    }  
+    
+    $query = 'DELETE FROM `game data`  WHERE id = :id';
+    $statement = $conn->prepare($query);
+    $statement->execute([':id' => $id]);
 
+    header('Location: ../../../public_html/meldingen/index.php?msg=aangepast');
+    exit;
+    
+    } else {
+    http_response_code(400);
+    exit('Onbekende actie.');
 
-header('Location: ../../../public_html/meldingen/index.php?msg=aangepast');
-exit;
+  }
+
+  }
+
