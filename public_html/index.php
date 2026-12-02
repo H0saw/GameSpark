@@ -4,7 +4,6 @@ require_once __DIR__ . '/header.php';
 
 <div class="home-layout">
 
-    <!-- Linkerkant -->
     <aside class="sidebar">
 
         <button class="add-game">+ Add Game</button>
@@ -40,8 +39,6 @@ require_once __DIR__ . '/header.php';
 
     </aside>
 
-
-    <!-- Middelste gedeelte -->
     <section class="game-details">
 
         <div class="details-card">
@@ -84,8 +81,6 @@ require_once __DIR__ . '/header.php';
 
     </section>
 
-
-    <!-- Rechterkant -->
     <aside class="right-sidebar">
 
         <button class="add-folder">+ Add Folder</button>

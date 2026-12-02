@@ -23,7 +23,6 @@ input {
 .header {
     min-height: 85px;
     background-color: #1e293b;
-    border-bottom: 2px solid #334155;
 
     display: flex;
     align-items: center;
@@ -109,7 +108,7 @@ input {
 }
 
 .add-game {
-    width: 100%;
+    width: 90%;
     min-height: 75px;
     background-color: #26364b;
     border: none;
@@ -119,6 +118,9 @@ input {
     font-weight: bold;
     cursor: pointer;
     transition: 0.2s;
+    border-radius: 10px;
+    margin-left: 12px;
+    margin-top: 10 px;
 }
 
 .add-game:hover {
@@ -141,13 +143,14 @@ input {
     font-size: 15px;
     font-weight: bold;
     cursor: pointer;
+    border-radius: 10px;
 }
 
 .sidebar-button:hover,
 .sidebar-button.active {
     background-color: #334155;
-    color: #facc15;
-    border-left: 4px solid #facc15;
+    color: #e2d300;
+    border-left: 4px solid #e8e81a;
 }
 
 .recent-game {
@@ -207,6 +210,8 @@ input {
     display: flex;
     justify-content: center;
     align-items: center;
+    border-top: 1px;
+    border-top: 2px solid #334155;
 }
 
 .details-card {
@@ -253,6 +258,8 @@ input {
     color: #cbd5e1;
     font-size: 13px;
     line-height: 21px;
+    border-radius: 8px;
+    border: 1px solid #64748b;
 }
 
 .details-card h2 {
@@ -306,7 +313,7 @@ input {
 }
 
 .add-folder {
-    width: 100%;
+    width: 90%;
     min-height: 45px;
     background-color: #26364b;
     border: none;
@@ -315,6 +322,8 @@ input {
     font-weight: bold;
     font-size: 14px;
     cursor: pointer;
+    margin-left: 14px;
+    border-radius: 8px;
 }
 
 .add-folder:hover {
