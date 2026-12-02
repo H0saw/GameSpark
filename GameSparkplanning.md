@@ -16,6 +16,9 @@ Week 2 en 3:
 -CSS styling
 -Updates werken maar komen als aparte kolommen
 
+Algemeen
+-Foto's kunnen toevoegen en aanpassen 
+
 
 
 Gamelijst eisen (in het kort/niet vergeten):

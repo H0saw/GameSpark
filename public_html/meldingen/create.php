@@ -14,6 +14,11 @@
         <input type="text" id="naam" name="naam" required>
 
     </div>
+
+    <div>
+     <label for="plaatje">Plaatje</label>
+     <input type= "file" id="plaatje" name="plaatje" required>
+    </div>
     
     <div class="form-group">
        <label for="platform">Platform</label>

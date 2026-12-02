@@ -40,8 +40,14 @@ if (!$melding) {
     
     <div class="form-group">
         <label>Naam</label>
-        <p><?= htmlspecialchars($melding['naam'], ENT_QUOTES, 'UTF-8') ?></p>
+        <input type="text" id="naam" name="naam" required>
+        
+        
+    </div>
 
+     <div>
+     <label for="plaatje">Plaatje</label>
+     <input type= "file" id="plaatje" name="plaatje" required>
     </div>
     
     <div class="form-group">
