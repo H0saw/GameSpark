@@ -16,8 +16,8 @@
     </div>
 
     <div>
-     <label for="plaatje">Plaatje</label>
-     <input type= "file" id="plaatje" name="plaatje" required>
+     <label for="afbeelding">Afbeelding</label>
+     <input type= "file" id="afbeelding" name="afbeelding" required>
     </div>
     
     <div class="form-group">
@@ -66,17 +66,22 @@
              <option value="wishlist">Wishlist</option>
          </select>
     </div>
+
+     <div>
+     <label for="beschrijving">Beschrijving</label>
+     <input type= "textarea" id="beschrijving" name="beschrijving" required>
+    </div>
            
 
     <div class="form-group">
        <label for="beoordeling">Beoordeling</label>
          <select id="beoordeling" name="beoordeling" required>
              <option value=""></option>
-             <option value="1">&#9734;</option>
-             <option value="2">&#9734;&#9734;</option>
-             <option value="3">&#9734;&#9734;&#9734;</option>
-             <option value="4">&#9734;&#9734;&#9734;&#9734;</option>
-             <option value="5">&#9734;&#9734;&#9734;&#9734;&#9734;</option>
+             <option value="&#9734;">&#9734;</option>
+             <option value="&#9734;&#9734;">&#9734;&#9734;</option>
+             <option value="&#9734;&#9734;&#9734;">&#9734;&#9734;&#9734;</option>
+             <option value="&#9734;&#9734;&#9734;&#9734;">&#9734;&#9734;&#9734;&#9734;</option>
+             <option value="&#9734;&#9734;&#9734;&#9734;&#9734;">&#9734;&#9734;&#9734;&#9734;&#9734;</option>
          </select>
      </div>    
    

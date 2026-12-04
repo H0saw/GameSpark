@@ -9,6 +9,8 @@
 
       $naam = trim($_POST['naam'] ?? '' );
       $release_date = trim($_POST['release_date'] ?? '' );
+      $beschrijving = trim($_POST['beschrijving'] ?? '' );
+      $afbeelding = $_POST['afbeelding'] ?? '' ;
       
      $toegestanePlatforms = ['pc', 'playstation', 'nintendo', 'xbox'];
      $platform = $_POST['platform'] ?? ' ' ;  
@@ -19,7 +21,7 @@
      $toegestaneStatus = ['in_bezit', 'uitgespeeld', 'speelt_nu','wishlist',];
      $status = $_POST['status'] ?? ' ' ;
 
-     $toegestaneBeoordelingen = ['1', '2', '3','4', '5'];
+     $toegestaneBeoordelingen = ['&#9734;', '&#9734;&#9734;', '&#9734;&#9734;&#9734;','&#9734;&#9734;&#9734;&#9734;', '&#9734;&#9734;&#9734;&#9734;&#9734;'];
      $beoordeling = isset($_POST['beoordeling']) ? $_POST['beoordeling'] : '';
 
      
@@ -47,7 +49,14 @@
      }
 
      if (!in_array($beoordeling,  $toegestaneBeoordelingen , true)) {
-         $errors[ ] = 'Hoeveel sterren geef je deze game?' ;
+     }
+
+      if ($beschrijving === '') {
+         $errors[ ] = 'Geef een beschrijving' ;
+     }
+
+      if ($afbeelding === '') {
+         $errors[ ] = 'Kies een afbeelding' ;
      }
 
      
@@ -73,7 +82,7 @@ $action = $_POST['action'] ?? '';
 if ($action === 'create') {
     
    
-   $query = "INSERT INTO `game data` (naam, platform, genre, `release date`, status, beoordeling) VALUES ( :naam, :platform, :genre, :release_date, :status, :beoordeling)" ;
+   $query = "INSERT INTO `game data` (naam, platform, genre, `release date`, status, beoordeling, beschrijving, afbeelding) VALUES ( :naam, :platform, :genre, :release_date, :status, :beoordeling, :beschrijving, :afbeelding)" ;
 
     $statement = $conn->prepare($query) ;
 
@@ -83,7 +92,10 @@ if ($action === 'create') {
         ":genre" => $genre,
         ":release_date" => $release_date,
         ":status" => $status,
-        ":beoordeling" => $beoordeling,  
+        ":beoordeling" => $beoordeling,
+        ":beschrijving" => $beschrijving,
+        ":afbeelding" => $afbeelding,
+        
     ]);
 
 } elseif ($action === 'update') {
@@ -95,6 +107,10 @@ if ($action === 'create') {
     $release_date = $_POST['release_date'] ?? '';
     $status = ($_POST['status'] ?? '');
     $beoordeling = isset($_POST['beoordeling'])? $_POST['beoordeling'] : '';
+    $folder_id = filter_input(INPUT_POST, 'folder_id', FILTER_VALIDATE_INT);
+    $beschrijving = trim($_POST['beschrijving'] ?? '');
+    $afbeelding = $_POST['afbeelding'] ?? '';
+    
     
     if (!$id) {
         http_response_code(404);
@@ -107,19 +123,26 @@ if ($action === 'create') {
         genre = :genre,
         `release date` = :release_date,
         status = :status,
-        beoordeling = :beoordeling
+        beoordeling = :beoordeling,
+        beschrijving = :beschrijving,
+        afbeelding = :afbeelding,
+
     WHERE id = :id';
     
     $statement = $conn->prepare($query);
 
 $statement->execute([
+    ':id' => $id,
     ':naam' => $naam,
+    ':afbeelding' => $afbeelding
     ':platform' => $platform,
     ':genre' => $genre,
     ':release_date' => $release_date,
     ':status' => $status,
+    ':beschrijving' => $beschrijving,
     ':beoordeling' => $beoordeling,
-    ':id' => $id,
+    ':folder_id' => $folder_id,
+    
     ]);
     
     header('Location: ../../../public_html/meldingen/index.php');

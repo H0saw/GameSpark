@@ -27,10 +27,12 @@ $meldingen = $statement->fetchAll();
   <thead>
     <tr>
       <th scope="col">Naam</th>
+      <th scope="col">Afbeelding</th>
       <th scope="col">Platform</th>
       <th scope="col">Genre</th>
       <th scope="col">Release date</th>
       <th scope="col">Status</th>
+      <th scope="col">Beschrijving</th>
       <th scope="col">Beoordeling</th>
       <th scope="col">Datum van toevoeging</th>
       <th scope="col">Acties</th>
@@ -45,8 +47,11 @@ $meldingen = $statement->fetchAll();
          <td><?= htmlspecialchars($melding['release_date'], ENT_QUOTES, 'UTF-8') ?></td>
          <td><?= htmlspecialchars($melding['status'], ENT_QUOTES, 'UTF-8') ?></td>
          <td><?= htmlspecialchars($melding['beoordeling'], ENT_QUOTES, 'UTF-8') ?></td>
+         <td><?= htmlspecialchars($melding['beschrijving'], ENT_QUOTES, 'UTF-8') ?></td>
+         <td><?= htmlspecialchars($melding['afbeelding'], ENT_QUOTES, 'UTF-8') ?></td>
          <td><?= htmlspecialchars($melding['datum_van_toevoeging'], ENT_QUOTES, 'UTF-8') ?></td>
          <td><a href="edit.php?id=<?= $melding['id'] ?>">Aanpassen</a></td>
+         <td><a href="public_html/index.php?id=<?= $melding['folder_id'] ?>">Filteren op</a></td>
       </tr>
       
   <?php endforeach; ?>
@@ -60,7 +65,7 @@ $meldingen = $statement->fetchAll();
 <?php endif; ?>
 
 <?php if (($_GET['msg'] ?? '') === 'opgeslagen'): ?>
-  <p style="padding: .75rem; background: rgb(81, 96, 96); color: rgb(100, 83, 94);">Opgeslagen.</p>
+  <p style="padding: .75rem; background: #111827; color: #facc15;">Opgeslagen.</p>
 <?php elseif (($_GET['msg'] ?? '') === 'aangepast'): ?>
-  <p style="padding: .75rem; background: rgb(87, 96, 96);; color: rgb(100, 83, 94);;">Aangepast.</p>
+  <p style="padding: .75rem; background: #111827; color: #facc15;">Aangepast.</p>
 <?php endif; ?>

@@ -41,16 +41,16 @@ if (!$melding) {
     <div class="form-group">
         <label>Naam</label>
         <input type="text" id="naam" name="naam" required>
+
+    <div>
+     <label for="afbeelding">Afbeelding</label>
+     <input type= "file" id="afbeelding" name="afbeelding" required>
+    </div>
         
         
     </div>
 
-     <div>
-     <label for="plaatje">Plaatje</label>
-     <input type= "file" id="plaatje" name="plaatje" required>
-    </div>
-    
-    <div class="form-group">
+     <div class="form-group">
        <label for="platform">Platform</label>
             <select id="platform" name="platform" required>
                 <?php
@@ -109,7 +109,7 @@ if (!$melding) {
   <div class="form-group">
         <label for="release_date">Release date</label>
         <input type="date" id="release_date" name="release_date" required>
-        <?= htmlspecialchars($melding['release_date'], ENT_QUOTES, 'UTF-8') ?>
+        <?= htmlspecialchars($melding['release date'], ENT_QUOTES, 'UTF-8') ?>
   </div>
  
 
@@ -134,6 +134,11 @@ if (!$melding) {
              <option value="wishlist">Wishlist</option>
          </select>
      </div>
+
+     <div>
+       <label for="beschrijving">beschrijving</label>
+        <textarea id="overig" name="overig" rows="4"><?= htmlspecialchars($melding['beschrijving'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
+    </div>
            
 
     <div class="form-group">
@@ -157,9 +162,9 @@ if (!$melding) {
              <option value="4">&#9734;&#9734;&#9734;&#9734;</option>
              <option value="5">&#9734;&#9734;&#9734;&#9734;&#9734;</option>
          </select>  
- </div>    
-   
-     <div class="melding">
+ </div>   
+ 
+ <div class="melding">
         <button type="submit">Aanpassen</button>
 </body>
 </html>

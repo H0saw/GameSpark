@@ -11,8 +11,8 @@ Vragen:
 
 Week 2 en 3:
 
--Header en footer
--PHP functies af (waarbij alle fouten verbeteren)
+<!-- -Header en footer -->
+<!-- -PHP functies af (waarbij alle fouten verbeteren) -->
 -CSS styling
 -Updates werken maar komen als aparte kolommen
 
@@ -51,6 +51,8 @@ D1 Ratings werken
 
 Note: Voor nu zijn de andere eisen niet een prioriteit dus kunnen ze later gelezen en eventueel aan gewerkt worden
 
+
+'afbeelding' is na 'naam' en 'beschrijving' is voor 'beoordeling'
 
 
 
