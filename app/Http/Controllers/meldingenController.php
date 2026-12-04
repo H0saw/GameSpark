@@ -48,10 +48,7 @@
          $errors[ ] = 'Kies de status van de game' ;
      }
 
-     if (!in_array($beoordeling,  $toegestaneBeoordelingen , true)) {
-     }
-
-      if ($beschrijving === '') {
+    if ($beschrijving === '') {
          $errors[ ] = 'Geef een beschrijving' ;
      }
 
@@ -82,34 +79,41 @@ $action = $_POST['action'] ?? '';
 if ($action === 'create') {
     
    
-   $query = "INSERT INTO `game data` (naam, platform, genre, `release date`, status, beoordeling, beschrijving, afbeelding) VALUES ( :naam, :platform, :genre, :release_date, :status, :beoordeling, :beschrijving, :afbeelding)" ;
-
+   $query = "INSERT INTO `game data` (naam, afbeelding, platform, genre, `release date`, status, beschrijving, beoordeling) VALUES ( :naam, :afbeelding, :platform, :genre, :release_date, :status, :beschrijving, :beoordeling)" ;
+    
     $statement = $conn->prepare($query) ;
 
     $statement->execute([
         ":naam" => $naam,
+        ":afbeelding" => $afbeelding,
         ":platform" => $platform,
         ":genre" => $genre,
         ":release_date" => $release_date,
         ":status" => $status,
-        ":beoordeling" => $beoordeling,
         ":beschrijving" => $beschrijving,
-        ":afbeelding" => $afbeelding,
+        ":beoordeling" => $beoordeling,
         
     ]);
+
+    $bericht = 'Game toegevoegd aan bibliotheek'; 
+
+header('Location: ../../public_html/meldingen/index.php?bericht=' . $bericht);
+exit;
 
 } elseif ($action === 'update') {
     
     $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
     $naam = $_POST['naam'] ?? '';
+    $afbeelding = $_POST['afbeelding'] ?? '';
     $platform = ($_POST['platform'] ?? '');
     $genre = ($_POST['genre'] ?? '');
     $release_date = $_POST['release_date'] ?? '';
     $status = ($_POST['status'] ?? '');
-    $beoordeling = isset($_POST['beoordeling'])? $_POST['beoordeling'] : '';
-    $folder_id = filter_input(INPUT_POST, 'folder_id', FILTER_VALIDATE_INT);
     $beschrijving = trim($_POST['beschrijving'] ?? '');
-    $afbeelding = $_POST['afbeelding'] ?? '';
+    $beoordeling = isset($_POST['beoordeling'])? $_POST['beoordeling'] : '';
+   
+    
+    
     
     
     if (!$id) {
@@ -119,14 +123,14 @@ if ($action === 'create') {
     
     $query = 'UPDATE `game data` 
     SET naam = :naam,
+        afbeelding = :afbeelding,
         platform = :platform,
         genre = :genre,
         `release date` = :release_date,
         status = :status,
-        beoordeling = :beoordeling,
         beschrijving = :beschrijving,
-        afbeelding = :afbeelding,
-
+        beoordeling = :beoordeling
+       
     WHERE id = :id';
     
     $statement = $conn->prepare($query);
@@ -134,14 +138,14 @@ if ($action === 'create') {
 $statement->execute([
     ':id' => $id,
     ':naam' => $naam,
-    ':afbeelding' => $afbeelding
+    ':afbeelding' => $afbeelding,
     ':platform' => $platform,
     ':genre' => $genre,
     ':release_date' => $release_date,
     ':status' => $status,
     ':beschrijving' => $beschrijving,
     ':beoordeling' => $beoordeling,
-    ':folder_id' => $folder_id,
+   
     
     ]);
     

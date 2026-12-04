@@ -136,7 +136,7 @@ if (!$melding) {
      </div>
 
      <div>
-       <label for="beschrijving">beschrijving</label>
+       <label for="beschrijving">Beschrijving</label>
         <textarea id="overig" name="overig" rows="4"><?= htmlspecialchars($melding['beschrijving'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
     </div>
            
